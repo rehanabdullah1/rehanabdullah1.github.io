@@ -138,6 +138,7 @@
       padding: 40px;
       text-align: center;
       background: linear-gradient(to top, rgba(59, 130, 246, 0.05), transparent);
+      position: relative;
     }
 
     .hover-btn {
@@ -160,6 +161,34 @@
 
     .hover-btn img {
       filter: invert(0);
+    }
+
+    /* Circular Coder Button */
+    .coder-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 700;
+      box-shadow: 0 4px 15px var(--accent-glow);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s;
+      z-index: 1000;
+    }
+
+    .coder-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.6);
+      background: #2563eb;
     }
 
   </style>
@@ -187,7 +216,8 @@
       </a>
       <a class="project-link" href="https://rehanabdullah1.github.io/gd">
         <span>Geometry Dash</span>
-         <a class="project-link" href="https://rehanabdullah1.github.io/cookieclicker">
+      </a>
+      <a class="project-link" href="https://rehanabdullah1.github.io/cookieclicker">
         <span>Cookie Clicker (SYNCS WITH THE WHOLE WEB)</span>
       </a>
       <a class="project-link" href="https://rehanabdullah1.github.io/Time4Fun">
@@ -195,7 +225,8 @@
       </a>
     </main>
   </div>
-<script>
+
+  <script>
     var t = setInterval(function() {
         if (window.goatcounter && window.goatcounter.visit_count) {
             clearInterval(t);
@@ -204,8 +235,7 @@
             });
         }
     }, 100);
-</script>
-
+  </script>
 
   <script data-goatcounter="https://rehanabdullah1.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
@@ -217,12 +247,15 @@
        Follow on GitHub
     </a>
     <br>
-        <a href="mailto:hest716800800@gmail.com" class="hover-btn">
+    <a href="mailto:hest716800800@gmail.com" class="hover-btn">
        <img src="mail.png" width="20" height="20" alt="">
        Mail To Me
     </a>
 
-<script src="script.js"></script>
+    <!-- Circular Coder Button -->
+    <a href="https://rehanabdullah1.github.io/coder-import" class="coder-btn">Enter Code</a>
+
+    <script src="script.js"></script>
   </footer>
 
 </body>
