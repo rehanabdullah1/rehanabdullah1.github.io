@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Secret Coder</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: #080b12;
+      color: #f1f5f9;
+      font-family: Arial, sans-serif;
+    }
+
+    main {
+      width: min(100%, 480px);
+      padding: 28px;
+      background: #111827;
+      border: 1px solid #334155;
+      border-radius: 16px;
+    }
+
+    h1 { margin-top: 0; }
+
+    p {
+      color: #aab6ca;
+      line-height: 1.5;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      margin: 12px 0;
+      padding: 13px;
+      resize: vertical;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      background: #080b12;
+      color: white;
+      font: 15px monospace;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      border: 0;
+      border-radius: 8px;
+      background: #7c5cff;
+      color: white;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover { background: #927aff; }
+    #status { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Enter Code.</h1>
+    <p>If you find a code from me, please enter it here to see if there anything inside it!</p>
+
+    <form id="coderForm">
+      <label for="secretInput">Code Goes Below Here</label>
+      <textarea id="secretInput" placeholder="Enter Code Here, This is sensitive to Uppercase Letters" required></textarea>
+      <button type="submit">Go To Page!</button>
+    </form>
+
+    <p id="status" role="status"></p>
+  </main>
+
+  <script>
+    const KEY = "Why Are You Looking At This Code?";
+
+    function encodeSecret(text) {
+      const bytes = new TextEncoder().encode(text);
+      const key = new TextEncoder().encode(KEY);
+      let hex = "";
+
+      for (let i = 0; i < bytes.length; i++) {
+        const value = bytes[i] ^ key[i % key.length];
+        hex += value.toString(16).padStart(2, "0");
+      }
+
+      return "RA1-" + hex.split("").reverse().join("");
+    }
+
+    document.getElementById("coderForm").addEventListener("submit", event => {
+      event.preventDefault();
+
+      const text = document.getElementById("secretInput").value;
+
+      if (!text.trim()) {
+        document.getElementById("status").textContent = "Enter some text first.";
+        return;
+      }
+
+      const encoded = encodeSecret(text);
+
+      // Navigate in the same tab.
+      window.location.href = "/" + encoded;
+    });
+  </script>
+</body>
+</html>
