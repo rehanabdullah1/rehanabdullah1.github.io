@@ -49,13 +49,14 @@
         }
 
         @keyframes spin {
-            to { transform: rotate(360deg); }
+            to {
+                transform: rotate(360deg);
+            }
         }
 
         .loading-text {
             font-size: 16px;
             color: #b5b5b5;
-            letter-spacing: 0.2px;
         }
 
         .loading-subtext {
@@ -64,7 +65,7 @@
             margin-top: 9px;
         }
 
-        /* Error screen */
+        /* Error icon */
 
         .icon {
             width: 112px;
@@ -102,7 +103,31 @@
             color: #f5f5f5;
         }
 
-        .error {
+        /* Wrong code screen */
+
+        .wrong-title {
+            color: #ff4545;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 27px;
+            padding: 12px 22px;
+            background: #ff4545;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .back-button:hover {
+            background: #e63333;
+            transform: translateY(-2px);
+        }
+
+        .appear {
             animation: appear 0.5s ease forwards;
         }
 
@@ -118,47 +143,64 @@
         }
 
         @media (max-width: 480px) {
-            h1 { font-size: 23px; }
+            h1 {
+                font-size: 23px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <!-- Loading screen -->
-    <main class="container" id="loading">
+    <!-- Loading -->
+    <main class="container hidden" id="loading">
         <div class="loader"></div>
-        <p class="loading-text">Fetching page information...</p>
+        <p class="loading-text">Fetching code information...</p>
         <p class="loading-subtext">Please wait</p>
     </main>
 
-    <!-- Error screen -->
-    <main class="container hidden" id="error">
-        <div class="error">
+    <!-- Normal 404 -->
+    <main class="container hidden" id="normalError">
+        <div class="appear">
             <div class="icon"></div>
             <h1>This Page Doesn't Exist</h1>
         </div>
     </main>
 
+    <!-- Invalid RA1 code -->
+    <main class="container hidden" id="wrongCode">
+        <div class="appear">
+            <div class="icon"></div>
+            <h1 class="wrong-title">Incorrect Code!</h1>
+
+            <a class="back-button"
+               href="https://rehanabdullah1.github.io/coder-import">
+                Back to Code Importer
+            </a>
+        </div>
+    </main>
+
     <script>
         const loading = document.getElementById("loading");
-        const error = document.getElementById("error");
+        const normalError = document.getElementById("normalError");
+        const wrongCode = document.getElementById("wrongCode");
 
-        const path = window.location.pathname.replace(/\/+$/, "");
+        const path = window.location.pathname;
 
-        if (path === "/coder-import") {
+        if (path.startsWith("/RA1-")) {
 
-            // Special loading sequence
+            // Special handling for missing RA1 codes
+            loading.classList.remove("hidden");
+
             setTimeout(() => {
                 loading.classList.add("hidden");
-                error.classList.remove("hidden");
-            }, 2500);
+                wrongCode.classList.remove("hidden");
+            }, 5000);
 
         } else {
 
-            // Normal 404: no loading screen
-            loading.classList.add("hidden");
-            error.classList.remove("hidden");
+            // Original 404 design for every other missing page
+            normalError.classList.remove("hidden");
 
         }
     </script>
